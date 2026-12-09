@@ -1,0 +1,14 @@
+1.- Instalamos react + vite
+2.- Pasamos los archivos del directorio componentes a .jsx
+3.- Movemos la carpeta de componentes "autentificacion" a "formularios"
+4.- Se crea la carpeta "interfaz" y ahi se mueve "crear_menu".
+5.- Cambiamos "crear menu" a "crear interfaz"
+6.- Cambiamos "crear_alternativas" a "ui_alternativas"
+7.- Cambiamos "auth_sesion" por "interfaz"
+8.- Cambiamos "autentificar.jsx" por "ui_sesion.jsx".
+9.- Cambiamos "ConstructorMenu" por "ConstructorInterfaz"
+10.- Movemos "Interfaz sesion" al directorio componentes
+11.- Se elimina la carpeta "loading" ya que se vuelve innecesario. El control
+	del DOM ahora pasa a React y no a JS.
+12.- Se elimina "registro" de componentes y pasa a ser un elemento de "config_registro"
+	para crear el input de terminos y condiciones junto al resto.

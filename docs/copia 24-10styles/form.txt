@@ -1,0 +1,19 @@
+const formulario = document.querySelector("#miFormulario");
+
+formulario.addEventListener("submit", async (e) => {
+  e.preventDefault(); // Evita que la página se recargue
+
+  const formData = new FormData(formulario);
+
+  try {
+    const respuesta = await fetch("https://tu-api.com", {
+      method: "POST",
+      body: formData // El navegador asigna automáticamente el Content-Type multipart/form-data
+    });
+
+    const resultado = await respuesta.json();
+    console.log(resultado);
+  } catch (error) {
+    console.error("Error al enviar:", error);
+  }
+});

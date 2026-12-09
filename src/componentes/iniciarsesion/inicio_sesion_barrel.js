@@ -1,2 +1,2 @@
-export { ComplementoSesion } from './comp_sesion.js';
-export { AlternativaSesion } from './alternativas_sesion.js';
+export { ComplementoSesion } from './comp_sesion.jsx';
+export { AlternativaSesion } from './alternativas_sesion.jsx';

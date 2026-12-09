@@ -1,23 +1,3 @@
-document.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const form = event.target;
-    if(!(form instanceof HTMLFormElement)) return;
-
-    const formData = new FormData(form);
-    const formID = form.id;
-
-    if(formID === "form-registro"){
-        if(VerificarRegistro(formData, form)){
-            console.log("La cuenta se creo correctamente");
-        }
-    } else 
-    if(formID === "form-sesion"){
-        if(VerificarSesion(formData)){
-            console.log("La cuenta inicio sesion correctamente");
-        }
-    }
-});
-
 const VerificarNombre = (nombre) => {
     if(typeof nombre !== "string"){
         console.log("El nombre debe ser una cadena de texto");
@@ -132,12 +112,12 @@ const VerificarPassword = (pass, validatePass) => {
     return true;
 }
 
-function VerificarRegistro(formData, formElement){
+function VerificarRegistro(formData){
     const nombre = formData.get("username");
     const email = formData.get("email");
     const pass = formData.get("new-password");
     const validatePass = formData.get("validate-password");
-    const terminos = formElement.querySelector("input[name='terminos_condiciones']");
+    const terminos = formData.get("terminos_condiciones") !== null;
     
     if(!terminos){
         console.log("No existe la casilla de terminos");
@@ -149,11 +129,11 @@ function VerificarRegistro(formData, formElement){
     const verifPass = VerificarPassword(pass, validatePass);
 
 
-    if(!terminos.checked){
+    if(!terminos){
         console.log("Debes aceptar los terminos y condiciones");
     }
 
-    return verifNombre && verifEmail && verifPass && terminos.checked;
+    return verifNombre && verifEmail && verifPass && terminos;
 }
 
 function VerificarSesion(form){
@@ -162,11 +142,15 @@ function VerificarSesion(form){
 
     const verifEmail = VerificarEmail(email);
 
-
     if(typeof pass !== "string" || pass.length === 0){
         console.log("Ingresa tu contraseña");
         return false;
     }
 
     return verifEmail;
+}
+
+export {
+    VerificarRegistro,
+    VerificarSesion
 }

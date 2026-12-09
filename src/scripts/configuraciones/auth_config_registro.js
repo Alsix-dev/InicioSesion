@@ -46,9 +46,19 @@ export const ConfigRegistro = {
             minlength: 8,
             maxlength: 128,
             required: true
+        },
+        {
+            tipo: "checkbox",
+            name: "terminos_condiciones",
+            required: true,
+            label: {
+                id: "terminos_condiciones",
+                texto: "Acepto los terminos y condiciones",
+                htmlFor: "terminos_condiciones"
+            }
         }
     ],
-    complementos: ComplementoRegistro,
+    // complementos: ComplementoRegistro,
 
     alt: {
         titulo: "Ya tienes una cuenta creada?",
