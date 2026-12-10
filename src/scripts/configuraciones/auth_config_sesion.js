@@ -1,7 +1,7 @@
 import {
     ComplementoSesion,
     AlternativaSesion
-} from '../../componentes/iniciarsesion/inicio_sesion_barrel.js';
+} from '../../componentes/interfaz_sesion/inicio_sesion_barrel.js';
 
 export const ConfigSesion = {
     titulo: "Iniciar sesión",

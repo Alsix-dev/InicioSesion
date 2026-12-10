@@ -1,4 +1,4 @@
-export const CrearAlternativa = ({
+export const MenuCambio = ({
     titulo,
     boton,
     id,

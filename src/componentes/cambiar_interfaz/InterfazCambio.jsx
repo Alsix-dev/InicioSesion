@@ -1,6 +1,6 @@
-import { CrearAlternativa } from "./crear_alternativa.jsx";
+import { MenuCambio } from "./MenuCambio.jsx";
 
-export const InterfazAlternador = ({ config, onClick }) => {
+export const InterfazCambio = ({ config, onClick }) => {
     return (
         <div id="alt">
             <div id="logo">
@@ -8,7 +8,7 @@ export const InterfazAlternador = ({ config, onClick }) => {
                 <h3>Logo</h3>
             </div>
 
-            <CrearAlternativa
+            <MenuCambio
                 titulo={config.alt.titulo}
                 boton={config.alt.boton}
                 id={config.id}

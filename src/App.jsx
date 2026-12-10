@@ -5,12 +5,12 @@ import {
 } from "react";
 
 import {
-  InterfazAlternador
-} from "../src/componentes/alternar interfaz/alt_barrel.js";
+  InterfazCambio
+} from "./componentes/cambiar_interfaz/alt_barrel.js";
 
 import {
   CrearMenu
-} from "../src/componentes/formularios/ui_sesion.jsx";
+} from "./componentes/sesion_interfaz/crear_menu.jsx";
 
 import {
   ConfigSesion,
@@ -30,7 +30,7 @@ function App(){
 
   return (
     <>
-      <InterfazAlternador 
+      <InterfazCambio 
         config={config}
         onClick={HandleMenu}
       />
