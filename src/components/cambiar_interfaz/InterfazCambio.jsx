@@ -4,7 +4,7 @@ export const InterfazCambio = ({ config, onClick }) => {
     return (
         <div id="alt">
             <div id="logo">
-                <img src="../styles/iconos/logo.png" alt="Logo" width="38" height="38"/>
+                <img src="./assets/icons/logo.png" alt="Logo" width="38" height="38"/>
                 <h3>Logo</h3>
             </div>
 

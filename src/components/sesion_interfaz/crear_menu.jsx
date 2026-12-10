@@ -1,6 +1,6 @@
 import { 
     CrearFormulario
-} from "../formularios/formularios_barrel.js";
+} from "../forms/crear_formulario.jsx";
 
 export const CrearMenu = ({ config }) => {
     const alternativas = config.alternativas?.();

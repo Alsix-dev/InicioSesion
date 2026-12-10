@@ -1,7 +1,7 @@
 import {
     VerificarRegistro,
     VerificarSesion
-} from "../verif_sesion/verif_registro.js";
+} from "../../validations/validations_sesion.js";
 
 export function TipoFormularioEs(formID, formData){
     if(formID === "form-registro"){

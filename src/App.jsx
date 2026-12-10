@@ -6,16 +6,16 @@ import {
 
 import {
   InterfazCambio
-} from "./componentes/cambiar_interfaz/alt_barrel.js";
+} from "../src/components/cambiar_interfaz/InterfazCambio.jsx";
 
 import {
   CrearMenu
-} from "./componentes/sesion_interfaz/crear_menu.jsx";
+} from "../src/components/sesion_interfaz/crear_menu.jsx";
 
 import {
   ConfigSesion,
   ConfigRegistro
-} from "../src/scripts/configuraciones/configs_barrel.js";
+} from "./configs/configs_barrel.js";
 
 function App(){
   const [config, setConfig] = useState(ConfigSesion);
