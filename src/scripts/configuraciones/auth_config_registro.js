@@ -1,7 +1,3 @@
-import {
-    ComplementoRegistro
-} from '../../componentes/registro/registro_barrel.js';
-
 export const ConfigRegistro = {
     titulo: "Registrar cuenta",
     boton: "Crear cuenta",
