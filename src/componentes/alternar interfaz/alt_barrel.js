@@ -1,1 +1,1 @@
-export { CrearAlternativa } from "./crear_alternativa.jsx";
+export { InterfazAlternador } from "./interfaz_alternar.jsx";
