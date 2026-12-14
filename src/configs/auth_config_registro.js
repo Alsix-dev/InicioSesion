@@ -12,7 +12,8 @@ export const ConfigRegistro = {
             pattern:"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+",
             minlength: 3,
             maxlength: 30,
-            title: "Usa de 3 a 30 caracteres: letras, números, espacios, puntos y guiones",
+            // title: "Usa de 3 a 30 caracteres: letras, números, espacios, puntos y guiones",
+            title: "Usa de 3 a 30 caracteres: letras, números y guiones",
             autocomplete: "Name",
             required: true
         },
@@ -29,7 +30,7 @@ export const ConfigRegistro = {
             tipo: "password",
             name: "new-password",
             placeholder: "Ingresar contraseña",
-            pattern:"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+",
+            // pattern:"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+",
             minlength: 8,
             maxlength: 128,
             required: true
