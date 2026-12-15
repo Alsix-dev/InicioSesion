@@ -1,3 +1,5 @@
+import { PatronesCampo } from "../scripts/forms/reglas_inputs";
+
 export const ConfigRegistro = {
     titulo: "Registrar cuenta",
     boton: "Crear cuenta",
@@ -9,12 +11,12 @@ export const ConfigRegistro = {
             tipo: "text",
             name: "username",
             placeholder: "Nombre de usuario",
-            pattern:"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+",
+            pattern: PatronesCampo.username,
             minlength: 3,
             maxlength: 30,
             // title: "Usa de 3 a 30 caracteres: letras, números, espacios, puntos y guiones",
             title: "Usa de 3 a 30 caracteres: letras, números y guiones",
-            autocomplete: "Name",
+            autocomplete: "given-name",
             required: true
         },
         {
@@ -23,14 +25,16 @@ export const ConfigRegistro = {
             placeholder: "Email",
             minlength: 8,
             maxlength: 254,
-            autocomplete: "Email",
+            pattern: PatronesCampo.email,
+            autocomplete: "email",
             required: true
         },
         {
             tipo: "password",
             name: "new-password",
             placeholder: "Ingresar contraseña",
-            // pattern:"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+",
+            // pattern: PatronesCampo.password,
+            autocomplete: "new-password",
             minlength: 8,
             maxlength: 128,
             required: true
@@ -39,7 +43,7 @@ export const ConfigRegistro = {
             tipo: "password",
             name: "validate-password",
             placeholder: "Ingresar tu contraseña nuevamente",
-            pattern:"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+",
+            // pattern:"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+",
             minlength: 8,
             maxlength: 128,
             required: true

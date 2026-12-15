@@ -3,6 +3,8 @@ import {
     AlternativaSesion
 } from '../components/interfaz_sesion/inicio_sesion_barrel.js';
 
+import { PatronesCampo } from '../scripts/forms/reglas_inputs.js';
+
 export const ConfigSesion = {
     titulo: "Iniciar sesión",
     boton: "Iniciar sesión",
@@ -14,13 +16,16 @@ export const ConfigSesion = {
             tipo: "email",
             name: "email",
             placeholder: "Email",
-            autocomplete: "Email",
+            pattern: PatronesCampo.email,
+            autocomplete: "email",
             required:true
         },
         {
             tipo: "password",
             name: "new-password",
             placeholder: "Ingresar contraseña",
+            // pattern: PatronesCampo.password,
+            autocomplete: "current-password",
             required: true
         }
     ],

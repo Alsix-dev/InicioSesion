@@ -1,21 +1,23 @@
+import { RegularesCampo } from "../scripts/forms/reglas_inputs";
+
 const VerificarNombre = (nombre) => {
     if(typeof nombre !== "string"){
         console.log("El nombre debe ser una cadena de texto");
         return false;
     }
 
-    if(nombre.length < 3 || nombre.length > 30){
+    if(!RegularesCampo.username_long.test(nombre)){
         console.log("El nombre debe tener entre 3 y 30 caracteres");
         return false;
     }
 
-    if(nombre.trim() !== nombre){
+    if(RegularesCampo.espacios.test(nombre)){
         console.log("El nombre no puede tener espacios");
         return false;
     }
     
-    if(nombre.includes('.')){
-        console.log("El nombre no puede tener puntos");
+    if(RegularesCampo.caracteres_especiales.test(nombre)){
+        console.log("El nombre no puede tener caracteres raros");
         return false;
     }
 
@@ -28,48 +30,18 @@ const VerificarEmail = (email) => {
         return false;
     }
 
-    if(email.length === 0 || email.length > 254){
+    if(!RegularesCampo.email_long.test(email)){
         console.log("El email es obligatorio y no puede superar los 254 caracteres");
         return false;
     }
 
-    if(email.includes(" ")){
+    if(RegularesCampo.espacios.test(email)){
         console.log("El email no puede tener espacios en blanco");
         return false;
     }
 
-    let posicionArroba = email.indexOf("@");
-    if(posicionArroba === -1 || posicionArroba !== email.lastIndexOf("@")
-    ){
-        console.log("El email debe tener un unico arroba");
-        return false;
-    }
-
-    const usuario = email.slice(0, posicionArroba);
-    const dominio = email.slice(posicionArroba + 1);
-
-    if(usuario.length === 0){
-        console.log("Debes ingresar un usuario");
-        return false;
-    }
-
-    if(dominio.length === 0){
-        console.log("Debe haber un dominio");
-        return false;
-    }
-
-    if(!dominio.includes(".")){
-        console.log("El dominio del email debe tener un punto");
-        return false;
-    }
-
-    if(dominio.startsWith(".") || dominio.endsWith(".")){
-        console.log("El dominio no puede empezar o terminar con punto");
-        return false;
-    }
-
-    if((dominio.match(/\./g) || []).length > 2){
-        console.log("El dominio no puede tener más de dos puntos");
+    if(!RegularesCampo.email.test(email)){
+        console.log("El formato de email es incorrecto");
         return false;
     }
 
@@ -87,25 +59,28 @@ const VerificarPassword = (pass, validatePass) => {
         return false;
     }
 
-    if(pass.length < 8 || pass.length > 128){
+    if(!RegularesCampo.pass_long.test(pass)){
         console.log("La contraseña debe tener entre 8 y 128 caracteres");
         return false;
     }
 
-    if(pass.includes(" ")){
+    if(RegularesCampo.espacios.test(pass)){
         console.log("La contraseña no puedo incluir espacios");
         return false;
     }
 
-    if((pass.match(/[A-Z]/) || []).length === 0){
+    if(!RegularesCampo.mayusculas.test(pass)){
         console.log("La contraseña debe tener al menos una letra mayuscula");
         return false;
     }
 
-    // const tieneNumero = /\d/.test(pass);
-    const tieneNumero = pass.split('').some(c => !isNaN(c));
-    if(!tieneNumero){
+    if(!RegularesCampo.numeros.test(pass)){
         console.log("La contraseña debe incluir al menos un numero");
+        return false;
+    }
+
+    if(!RegularesCampo.caracteres_especiales.test(pass)){
+        console.log("La contraseña debe incluir al menos un simbolo");
         return false;
     }
 
