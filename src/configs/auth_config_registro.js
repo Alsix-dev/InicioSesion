@@ -17,7 +17,11 @@ export const ConfigRegistro = {
             // title: "Usa de 3 a 30 caracteres: letras, números, espacios, puntos y guiones",
             title: "Usa de 3 a 30 caracteres: letras, números y guiones",
             autocomplete: "given-name",
-            required: true
+            required: true,
+            label: {
+                id: "username",
+                htmlFor: "username"
+            }
         },
         {
             tipo: "email",
@@ -27,17 +31,25 @@ export const ConfigRegistro = {
             maxlength: 254,
             pattern: PatronesCampo.email,
             autocomplete: "email",
-            required: true
+            required: true,
+            label: {
+                id: "email",
+                htmlFor: "email"
+            }
         },
         {
             tipo: "password",
-            name: "new-password",
+            name: "newpassword",
             placeholder: "Ingresar contraseña",
             // pattern: PatronesCampo.password,
-            autocomplete: "new-password",
+            autocomplete: "newpassword",
             minlength: 8,
             maxlength: 128,
-            required: true
+            required: true,
+            label: {
+                id: "newpassword",
+                htmlFor: "newpassword"
+            }
         },
         {
             tipo: "password",
@@ -46,11 +58,16 @@ export const ConfigRegistro = {
             // pattern:"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+",
             minlength: 8,
             maxlength: 128,
-            required: true
+            required: true,
+            label: {
+                id: "validate-password",
+                htmlFor: "validate-password"
+            }
         },
         {
             tipo: "checkbox",
             name: "terminos_condiciones",
+            idTerminos: "aceptar_terminos",
             required: true,
             label: {
                 id: "terminos_condiciones",

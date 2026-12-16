@@ -1,20 +1,20 @@
-export const CrearCampos = ({ campos }) => {
+export const CrearCampos = ({ campos, errors }) => {
     return (  
         <>
-            {campos.map(attr => (
-                attr.name === "terminos_condiciones" ? (
-                    <label key={attr.name} htmlFor={attr.label.htmlFor} id={attr.label.id}>
-                        <input
-                            id={attr.label.htmlFor}
-                            type = {attr.tipo}
-                            name = {attr.name || undefined}
-                            required = {attr.required || undefined}
-                        />
-                        <span>{attr.label.texto}</span>
-                    </label>
-                ):(
+            {campos.map(attr => {
+                const isCheckbox = attr.tipo === "checkbox";
+                const error = errors[attr.name];
+                const thereError = error?.hayError ?? false;
+                const msj = error?.msj ?? "";
+                const errorName = `${attr.name}-error`;
+                return (
+                <label 
+                    key={attr.name} 
+                    htmlFor={attr.label.htmlFor}
+                    id={attr.idTerminos || undefined}
+                >
                 <input
-                    key={attr.name}
+                    id={attr.label.id}
                     type = {attr.tipo}
                     name = {attr.name || undefined}
                     placeholder = {attr.placeholder || undefined}
@@ -23,9 +23,19 @@ export const CrearCampos = ({ campos }) => {
                     minLength = {attr.minlength || undefined}
                     maxLength = {attr.maxlength || undefined}
                     title = {attr.title || undefined}
-                    autoComplete = {attr.autocomplete || undefined}
-                />
-            )))}
+                    aria-invalid={thereError}
+                    aria-describedby={thereError ? errorName : undefined}
+                    autoComplete = {attr.autocomplete || undefined}/>
+
+                {isCheckbox ? attr.label.texto : null}
+
+                {thereError && (
+                    <span id={errorName} role="alert">
+                        {msj}
+                    </span>
+                )}
+                </label>
+            )})}
         </>
     );
 }

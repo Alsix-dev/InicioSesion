@@ -41,7 +41,7 @@
     gap: 16px;
 }
 
-.auth_main > form > input {
+.auth_main > form > label > input:not([type="checkbox"]) {
     width: 100%;
     min-height: 35px;
     outline: none;
@@ -52,6 +52,14 @@
     color: var(--texto);
     font: inherit;
     transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.auth_main > form > label > input ~ span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    color: red;
 }
 
 .auth_main > form > input:hover {
@@ -65,7 +73,7 @@
 }
 
 #auth .auth_main #olvidar_password, 
-#auth .auth_main #terminos_condiciones {
+#auth .auth_main #aceptar_terminos {
     display: block;
     text-decoration: none;
     color: var(--texto);
@@ -77,7 +85,11 @@
     text-align: end;
 }
 
-#auth .auth_main #terminos_condiciones {
+#auth .auth_main #aceptar_terminos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     text-align: center;
 }
 

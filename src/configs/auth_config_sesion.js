@@ -18,7 +18,11 @@ export const ConfigSesion = {
             placeholder: "Email",
             pattern: PatronesCampo.email,
             autocomplete: "email",
-            required:true
+            required:true,
+            label: {
+                id: "email",
+                htmlFor: "email"
+            }
         },
         {
             tipo: "password",
@@ -26,7 +30,11 @@ export const ConfigSesion = {
             placeholder: "Ingresar contraseña",
             // pattern: PatronesCampo.password,
             autocomplete: "current-password",
-            required: true
+            required: true,
+            label: {
+                id: "current-password",
+                htmlFor: "current-password"
+            }
         }
     ],
     complementos: ComplementoSesion,
